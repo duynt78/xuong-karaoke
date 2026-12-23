@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xưởng Karaoke</title><style>:root{--bg:#0e0b1a;--card:#19142b;--line:#2e2650;--tx:#f3f0ff;--mut:#a49dc4;--ac:#ff4d8d;--ac2:#ffd54a}
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xưởng Karaoke</title><style>:root{color-scheme:light;--bg:#eef8ff;--card:#fff;--line:#c5e4fa;--tx:#0c2d48;--mut:#4a6b85;--ac:#0673b8;--ac2:#0ea5e9;--soft:#f0f9ff}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 12px 80px}
-main{max-width:860px;margin:auto}h1{font-size:26px}h1 b{color:var(--ac)}h2{font-size:17px;margin-bottom:10px}
-.mut{color:var(--mut);font-size:13px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+main{max-width:860px;margin:auto}h1{font-size:26px}h1 b{color:var(--ac)}h2{color:var(--ac)}h2{font-size:17px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:13px}section{box-shadow:0 2px 10px rgba(14,116,190,.08);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
 section.off{opacity:.45;pointer-events:none}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-button,select,input,textarea,.btn{font:inherit;color:var(--tx);background:#231c3d;border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+button,select,input,textarea,.btn{font:inherit;color:var(--tx);background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
 button,.btn{cursor:pointer;text-decoration:none}button.p{background:var(--ac);border-color:var(--ac);font-weight:600;color:#fff}button:disabled{opacity:.4;cursor:default}
 select{max-width:100%}
 input[type=color]{padding:2px;width:44px;height:36px}textarea{width:100%;min-height:130px;margin-top:8px}input[type=text]{flex:1;min-width:140px}
@@ -23,7 +23,7 @@ progress{width:100%;height:8px;accent-color:var(--ac);margin-top:10px}audio{widt
 <p class="mut">Tách giọng → lấy lời → chỉnh nhịp → xuất video. Chạy ngay trên máy bạn, tệp nhạc không gửi đi đâu.</p>
 
 <section id="s1"><h2>1. Chọn bài hát</h2>
-<label id="drop">Bấm hoặc kéo thả tệp nhạc / video (mp3, m4a, wav, mp4…)<input id="file" type="file" accept="audio/*,video/*" hidden></label>
+<label id="drop"><span>📁 Bấm hoặc kéo thả tệp vào đây<br><b>MP4 · WAV · MP3 · M4A · MOV</b></span><input id="file" type="file" accept=".mp4,.wav,.mp3,.m4a,.mov,.aac,.flac,.ogg,.webm,audio/*,video/*" hidden></label>
 <div class="row"><input type="text" id="title" placeholder="Tên bài"><input type="text" id="artist" placeholder="Ca sĩ"></div>
 </section>
 
@@ -58,13 +58,13 @@ progress{width:100%;height:8px;accent-color:var(--ac);margin-top:10px}audio{widt
 <section id="s5" class="off"><h2>5. Video karaoke</h2>
 <canvas id="cv" width="1280" height="720"></canvas>
 <div class="row"><button id="play">▶ Xem thử</button><input type="range" id="seek" min="0" max="1" step="0.001" value="0" style="flex:1"></div>
-<div class="row"><label class="f">Nền<input type="color" id="c1" value="#1a1040"><input type="color" id="c2" value="#4a1050"></label><label class="f">Chữ<input type="color" id="cTx" value="#ffffff"></label><label class="f">Tô<input type="color" id="cHi" value="#ffd54a"></label>
+<div class="row"><label class="f">Nền<input type="color" id="c1" value="#0284c7"><input type="color" id="c2" value="#7dd3fc"></label><label class="f">Chữ<input type="color" id="cTx" value="#ffffff"></label><label class="f">Tô<input type="color" id="cHi" value="#ffd54a"></label>
 <label class="f">Cỡ chữ<input type="range" id="size" min="0.05" max="0.11" step="0.005" value="0.075"></label></div>
 <div class="row"><label class="btn">🖼 Ảnh nền<input type="file" id="bg" accept="image/*" hidden></label><button id="bgClear">Bỏ ảnh</button><label class="f">Giọng dẫn<input type="range" id="guide" min="0" max="1" step="0.05" value="0"></label></div>
 <div class="row"><select id="res"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="2160">4K</option></select><button class="p" id="expBtn">🎬 Xuất video</button><button id="cancel" hidden>Hủy</button></div>
 <progress id="expBar" max="1" value="0" hidden></progress><p class="mut" id="expMsg"></p><div class="row" id="result"></div>
 </section>
-<p class="mut" style="margin-top:14px">Ý tưởng theo quy trình của <a style="color:var(--ac2)" href="https://github.com/nomadkaraoke/karaoke-gen">nomadkaraoke/karaoke-gen</a> (MIT). Mô hình tách: UVR MDX-Net. Nhận dạng lời: OpenAI Whisper. Chỉ dùng nhạc bạn có quyền sử dụng.</p>
+<p class="mut" style="margin-top:14px">Ý tưởng theo quy trình của <a style="color:var(--ac)" href="https://github.com/nomadkaraoke/karaoke-gen">nomadkaraoke/karaoke-gen</a> (MIT). Mô hình tách: UVR MDX-Net. Nhận dạng lời: OpenAI Whisper. Chỉ dùng nhạc bạn có quyền sử dụng.</p>
 </main>
 <script>
 const SEP_SRC="// Worker t\u00e1ch gi\u1ecdng MDX-Net (onnxruntime-web)\nconst ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';\nconst HOP=1024,T=256;\nfunction fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}\nfor(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a),h=len>>1;for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<h;k++){const p=i+k,q=p+h,xr=re[q]*cr-im[q]*ci,xi=re[q]*ci+im[q]*cr;re[q]=re[p]-xr;im[q]=im[p]-xi;re[p]+=xr;im[p]+=xi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}\n// n_fft = 5120 / 6144 kh\u00f4ng ph\u1ea3i l\u0169y th\u1eeba 2 \u2192 Bluestein\nfunction makeDFT(N){let M=1;while(M<2*N-1)M<<=1;const cr=new Float64Array(N),ci=new Float64Array(N),br=new Float64Array(M),bi=new Float64Array(M);\nfor(let k=0;k<N;k++){const a=Math.PI*((k*k)%(2*N))/N;cr[k]=Math.cos(a);ci[k]=-Math.sin(a);br[k]=cr[k];bi[k]=-ci[k];if(k){br[M-k]=br[k];bi[M-k]=bi[k]}}fft(br,bi,false);\nconst ar=new Float64Array(M),ai=new Float64Array(M);\nreturn(re,im,inv)=>{ar.fill(0);ai.fill(0);const s=inv?-1:1;for(let k=0;k<N;k++){const x=re[k],y=s*im[k];ar[k]=x*cr[k]-y*ci[k];ai[k]=x*ci[k]+y*cr[k]}fft(ar,ai,false);for(let k=0;k<M;k++){const x=ar[k]*br[k]-ai[k]*bi[k];ai[k]=ar[k]*bi[k]+ai[k]*br[k];ar[k]=x}fft(ar,ai,true);\nfor(let k=0;k<N;k++){const x=ar[k]/M,y=ai[k]/M;re[k]=x*cr[k]-y*ci[k];im[k]=s*(x*ci[k]+y*cr[k])}}}\nfunction makeSTFT(nfft,dimF){const chunk=HOP*(T-1),half=nfft/2,dft=makeDFT(nfft),win=new Float64Array(nfft);for(let i=0;i<nfft;i++)win[i]=0.5-0.5*Math.cos(2*Math.PI*i/nfft);\nconst re=new Float64Array(nfft),im=new Float64Array(nfft),pad=new Float32Array(chunk+nfft),acc=new Float64Array(chunk+nfft),env=new Float64Array(chunk+nfft);\nfor(let t=0;t<T;t++)for(let i=0;i<nfft;i++)env[t*HOP+i]+=win[i]*win[i];\nreturn{chunk,\n // hai k\u00eanh L,R g\u00f3i chung m\u1ed9t DFT ph\u1ee9c\n fwd(L,R,out){for(const[c,x]of[[0,L],[1,R]]){pad.set(x,half);for(let i=0;i<half;i++){pad[half-1-i]=x[i+1];pad[half+chunk+i]=x[chunk-2-i]}(c?this.pR:this.pL).set(pad)}\n  for(let t=0;t<T;t++){for(let i=0;i<nfft;i++){re[i]=this.pL[t*HOP+i]*win[i];im[i]=this.pR[t*HOP+i]*win[i]}dft(re,im,false);\n   for(let f=3;f<dimF;f++){const g=(nfft-f)%nfft,i=f*T+t;out[i]=(re[f]+re[g])/2;out[dimF*T+i]=(im[f]-im[g])/2;out[2*dimF*T+i]=(im[f]+im[g])/2;out[3*dimF*T+i]=(re[g]-re[f])/2}}},\n pL:new Float32Array(chunk+nfft),pR:new Float32Array(chunk+nfft),\n inv(spec,oL,oR){const accR=this.accR||(this.accR=new Float64Array(chunk+nfft));acc.fill(0);accR.fill(0);\n  for(let t=0;t<T;t++){re.fill(0);im.fill(0);for(let f=0;f<dimF;f++){const i=f*T+t,lr=spec[i],li=spec[dimF*T+i],rr=spec[2*dimF*T+i],ri=spec[3*dimF*T+i];re[f]=lr-ri;im[f]=li+rr;if(f){re[nfft-f]=lr+ri;im[nfft-f]=rr-li}}\n   dft(re,im,true);for(let i=0;i<nfft;i++){acc[t*HOP+i]+=re[i]/nfft*win[i];accR[t*HOP+i]+=im[i]/nfft*win[i]}}\n  for(let i=0;i<chunk;i++){oL[i]=acc[i+half]/env[i+half];oR[i]=accR[i+half]/env[i+half]}}}}\n// t\u00e1ch: tr\u1ea3 v\u1ec1 nh\u1ea1c n\u1ec1n [L,R]\nasync function separate(L,R,cfg,run,progress){const{nfft,dimF,comp}=cfg,st=makeSTFT(nfft,dimF),chunk=st.chunk,trim=nfft/2,gen=chunk-2*trim,n=L.length,count=Math.ceil(n/gen);\nconst oL=new Float32Array(n),oR=new Float32Array(n),a=new Float32Array(chunk),b=new Float32Array(chunk),ya=new Float32Array(chunk),yb=new Float32Array(chunk),spec=new Float32Array(4*dimF*T);\nfor(let c=0;c<count;c++){const start=c*gen-trim;a.fill(0);b.fill(0);for(let i=Math.max(0,-start);i<chunk&&start+i<n;i++){a[i]=L[start+i];b[i]=R[start+i]}\n spec.fill(0);st.fwd(a,b,spec);const y=await run(spec,dimF);st.inv(y,ya,yb);\n for(let i=0;i<gen&&c*gen+i<n;i++){oL[c*gen+i]=ya[trim+i]*comp;oR[c*gen+i]=yb[trim+i]*comp}progress((c+1)/count)}\nreturn[oL,oR]}\nasync function getModel(url,post){let cache;try{cache=await caches.open('kara-models');const hit=await cache.match(url);if(hit)return await hit.arrayBuffer()}catch(e){}\nconst r=await fetch(url);if(!r.ok)throw new Error('Kh\u00f4ng t\u1ea3i \u0111\u01b0\u1ee3c m\u00f4 h\u00ecnh: HTTP '+r.status);const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;\nfor(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;post({msg:'\u0110ang t\u1ea3i m\u00f4 h\u00ecnh (l\u1ea7n \u0111\u1ea7u)\u2026 '+(got/1e6|0)+' MB',p:total?got/total:0})}\nconst blob=new Blob(parts);try{cache&&await cache.put(url,new Response(blob))}catch(e){}return blob.arrayBuffer()}\nself.onmessage=async ev=>{const{L,R,cfg}=ev.data,post=m=>self.postMessage(m);try{\n const ort=await import(ORT+'ort.all.min.mjs');ort.env.wasm.wasmPaths=ORT;ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(8,navigator.hardwareConcurrency||4):1;\n const bytes=await getModel(cfg.url,post);let gpu=false;try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}\n let session,ep;const open=async e=>{ep=e;session=await ort.InferenceSession.create(bytes,{executionProviders:[e]})};\n try{await open(gpu?'webgpu':'wasm')}catch(e){await open('wasm')}\n const name=()=>ep==='webgpu'?'GPU':'CPU (ch\u1eadm)';post({msg:'\u0110ang t\u00e1ch gi\u1ecdng b\u1eb1ng '+name()+'\u2026',p:0});\n const run=async(spec,dimF)=>{const feed=()=>({[session.inputNames[0]]:new ort.Tensor('float32',spec.slice(),[1,4,dimF,T])});let out;\n  try{out=await session.run(feed())}catch(e){if(ep!=='webgpu')throw e;await open('wasm');out=await session.run(feed())}return out[session.outputNames[0]].data};\n const t0=performance.now();const inst=await separate(L,R,cfg,run,p=>post({msg:`\u0110ang t\u00e1ch gi\u1ecdng b\u1eb1ng ${name()}\u2026 ${Math.round(p*100)}% (c\u00f2n ~${Math.ceil((performance.now()-t0)/p*(1-p)/1000)} gi\u00e2y)`,p}));\n self.postMessage({done:inst},[inst[0].buffer,inst[1].buffer]);\n}catch(e){post({error:String(e.message||e)})}};\n";
@@ -106,15 +106,17 @@ function worker(src,data,transfer,barId,msgId){return new Promise((res,rej)=>{co
  w.onerror=e=>{w.terminate();rej(new Error(e.message||'Worker lỗi (kiểm tra mạng)'))};w.postMessage(data,transfer)})}
 
 // ---------- 1. tệp ----------
-async function load(file){if(!file)return;$('drop').firstChild.textContent='Đang đọc '+file.name+'…';
+const dropMsg=t=>$('drop').firstElementChild.textContent=t;
+async function load(file){if(!file)return;stop();pl.pause();dropMsg('Đang đọc '+file.name+'…');
  try{const ctx=new OfflineAudioContext(2,1,SR);const buf=await ctx.decodeAudioData(await file.arrayBuffer());
   S.mix=[buf.getChannelData(0),buf.getChannelData(buf.numberOfChannels>1?1:0)];S.dur=buf.duration;S.inst=S.voc=null;S.ai=null;
   S.name=file.name.replace(/\.[^.]+$/,'');const p=S.name.split(/\s+-\s+/);$('title').value=p.length>1?p.slice(1).join(' - '):S.name;$('artist').value=p.length>1?p[0]:'';
   S.lines=[];$('ref').value='';$('hits').textContent='';$('result').textContent='';$('stems').hidden=true;renderLines();
-  $('drop').firstChild.textContent=`✅ ${file.name} (${fmt(S.dur)}) — bấm để đổi bài`;on('s2');on('s3',false);on('s4',false);on('s5',false)
- }catch(e){$('drop').firstChild.textContent='❌ Trình duyệt không đọc được âm thanh trong tệp này. Hãy thử mp3, wav hoặc m4a.'}}
+  dropMsg(`✅ ${file.name} (${fmt(S.dur)}) — bấm để đổi bài`);on('s2');on('s3',false);on('s4',false);on('s5',false)
+ }catch(e){S.mix=null;on('s2',false);on('s3',false);on('s4',false);on('s5',false);dropMsg(`❌ Không đọc được âm thanh trong ${file.name}. Tệp có thể không có tiếng, bị hỏng hoặc dùng định dạng âm thanh trình duyệt không hỗ trợ.`)}}
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-$('file').onchange=e=>load(e.target.files[0]);
+$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};
+for(const t of['dragover','drop'])window.addEventListener(t,e=>e.preventDefault());
 for(const t of['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('hot',t==='dragover');if(t==='drop')load(e.dataTransfer.files[0])});
 
 // ---------- 2. tách ----------
@@ -189,14 +191,14 @@ function frame(g,W,H,t,st,lines){
  g.textBaseline='middle';g.textAlign='center';g.lineJoin='round';const fs=H*st.size;
  const font=px=>g.font=`800 ${px}px "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif`;
  const first=lines.length?lines[0].s:1e9;
- if(t<Math.min(first-3.5,8)){font(H*.1);g.fillStyle=st.tx;g.fillText(st.title,W/2,H*.42,W*.92);font(H*.055);g.fillStyle=st.hi;g.fillText(st.artist,W/2,H*.56,W*.92);return}
+ if(t<Math.min(first-3.5,8)){font(H*.1);g.strokeStyle='rgba(8,47,73,.8)';const put=(s,y,c,px)=>{font(px);g.lineWidth=px*.14;g.strokeText(s,W/2,y,W*.92);g.fillStyle=c;g.fillText(s,W/2,y,W*.92)};put(st.title,H*.42,st.tx,H*.1);put(st.artist,H*.56,st.hi,H*.055);return}
  let i=lines.findIndex((l,k)=>t<l.e+(lines[k+1]?Math.min(.5,Math.max(0,lines[k+1].s-l.e)):1.5));if(i<0)return;
  const cur=lines[i],gapStart=i?lines[i-1].e:0;
- if(cur.s-gapStart>4&&t<cur.s&&cur.s-t<=3){g.fillStyle=st.hi;const n=Math.ceil(cur.s-t);for(let k=0;k<n;k++){g.beginPath();g.arc(W/2+(k-(n-1)/2)*fs*.7,H*.3,fs*.17,0,7);g.fill()}}
+ if(cur.s-gapStart>4&&t<cur.s&&cur.s-t<=3){g.fillStyle=st.hi;g.strokeStyle='rgba(8,47,73,.9)';g.lineWidth=fs*.08;const n=Math.ceil(cur.s-t);for(let k=0;k<n;k++){g.beginPath();g.arc(W/2+(k-(n-1)/2)*fs*.7,H*.3,fs*.17,0,7);g.stroke();g.fill()}}
  // hai dòng luân phiên như đầu karaoke
  const top=i%2?i+1:i,bot=i%2?i:i+1;
  for(const[k,y]of[[top,H*.52],[bot,H*.7]]){const l=lines[k];if(!l||l.s-t>5&&k!==i)continue;font(fs);let w=g.measureText(l.text).width,px=fs;if(w>W*.92){px=fs*W*.92/w;font(px);w=W*.92}
-  const x=(W-w)/2;g.textAlign='left';g.lineWidth=px*.16;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(l.text,x,y);g.fillStyle=st.tx;g.fillText(l.text,x,y);
+  const x=(W-w)/2;g.textAlign='left';g.lineWidth=px*.16;g.strokeStyle='rgba(8,47,73,.9)';g.strokeText(l.text,x,y);g.fillStyle=st.tx;g.fillText(l.text,x,y);
   if(k===i){let done=0,pre='';for(const o of l.words){const before=g.measureText(pre).width,after=g.measureText(pre+o.w).width;if(t>=o.e)done=after;else{if(t>o.s)done=before+(after-before)*(t-o.s)/(o.e-o.s||1);break}pre+=o.w+' '}
    if(done>0){g.save();g.beginPath();g.rect(x-px*.1,y-px,done+px*.1,px*2);g.clip();g.fillStyle=st.hi;g.fillText(l.text,x,y);g.restore()}}
   g.textAlign='center'}}
